@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tiento · Lantern Steps | Classical Guitar Studio</title>
+<meta name="description" content="Play along with a twelve-bar guitar study. Choose a bar, slow the phrase down or loop four bars of Tiento’s alpha preview.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f2e8;color:#132850;font:16px/1.5 system-ui,sans-serif}main{width:min(94%,1040px);margin:0 auto 3rem}
+header,footer,.controls,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{border-bottom:1px solid #14285030;padding:18px 0}b{font: bold 24px Georgia}small,.label{font:600 11px system-ui;letter-spacing:.13em;text-transform:uppercase}a{color:inherit;text-underline-offset:4px}
+h1{font:italic clamp(36px,5vw,60px)/1 Georgia;margin:24px 0 10px;letter-spacing:-.04em}p{margin:0 0 18px}video{width:100%;display:block;aspect-ratio:16/9;background:#102449;border-radius:12px}button,select{font:inherit;font-weight:550;font-size:14px;padding:10px 14px;color:inherit;border:1px solid #15294944;background:#fffaf0;border-radius:8px;cursor:pointer;min-height:44px}
+button:hover,select:hover{border-color:#162850}button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #b34e26;outline-offset:2px}button[aria-pressed=true],#play{background:#132850;color:white}#bars{display:grid;grid-template-columns:repeat(12,1fr);gap:5px;margin:12px 0 16px}#bars button{padding:4px;font-variant-numeric:tabular-nums}#bars .phrase{border-color:#a56f17;background:#fff0cf}#bars .here{background:#ffc94f;color:#101e3c;border-color:#e6a722}.controls{margin-top:17px}.row{gap:8px}footer{border-top:1px solid #14285030;padding-top:18px;font-size:14px}#status{font-size:14px}#play{min-width:80px}
+@media(max-width:680px){#bars{grid-template-columns:repeat(4,1fr)}.controls{gap:10px}button,select{padding:8px}header{padding:12px 0}p{font-size:14px}.row{gap:5px}.label{font-size:10px}}
+</style>
+<main><header><b>Tiento</b><span class="label">Classical guitar &nbsp; / &nbsp; Alpha preview</span></header>
+<div class="row"><h1>Lantern Steps</h1><small>D major &nbsp; · &nbsp; 3/4</small></div>
+<p>Follow the melody from the score to the fretboard. Pick a bar below to play along.</p>
+<video id="film" poster="preview.jpg" src="Lantern-Steps.mp4" controls playsinline preload="metadata" aria-label="Tiento alpha playing Lantern Steps on nylon guitar, with score, fretboard and night views"></video>
+<section class="controls" aria-label="Practice controls"><div class="row">
+<button id="play">Play</button><select id="speed" aria-label="Practice tempo"><option value="60">60 BPM</option><option value="75">75 BPM</option><option value="90" selected>90 BPM</option></select>
+<button id="repeat" aria-pressed="false">Loop bars 1–4</button></div><span id="status"></span></section>
+<div id="bars" role="group" aria-label="Play from bar"></div>
+<footer><a href="Lantern-Steps.musicxml" download>Download MusicXML ↓</a><a href="https://github.com/arccipher0/tiento">See how the study was built ↗</a></footer>
+</main>
+<script>
+const byId=id=>document.getElementById(id)
+const film=byId('film'), play=byId('play'), repeat=byId('repeat'), speed=byId('speed')
+const barAt=t=>Math.max(0,Math.min(11,Math.floor((t-.075)/2)))
+const start=i=>.075+i*2
+let group=0, looping=false, last=''
+const bars=Array.from({length:12},(_,i)=>{
+ const b=document.createElement('button')
+ b.textContent=i+1
+ b.setAttribute('aria-label','Play from bar '+(i+1))
+ b.onclick=()=>{group=i-i%4;film.currentTime=start(i)-.05;film.play();draw()}
+ byId('bars').appendChild(b)
+ return b
+})
+function draw(){
+ const t=film.currentTime
+ if(looping&&!film.paused&&!film.seeking&&t>=start(group+4)-.035){film.currentTime=start(group)-.035;return}
+ const i=barAt(t+.04)
+ if(!looping)group=i-i%4
+ const state=[i,group,looping,film.paused,film.ended].join()
+ if(state===last)return
+ last=state
+ play.textContent=film.ended?'Replay':film.paused?'Play':'Pause'
+ repeat.textContent='Loop bars '+(group+1)+'–'+(group+4)
+ repeat.setAttribute('aria-pressed',String(looping))
+ byId('status').textContent='Bar '+(i+1)+' of 12'
+ bars.forEach((b,j)=>{b.classList.toggle('here',i===j);b.classList.toggle('phrase',looping&&j>=group&&j<group+4);b.setAttribute('aria-current',String(i===j))})
+}
+function tick(){draw();if(!film.paused)requestAnimationFrame(tick)}
+film.onplay=tick
+film.onpause=film.onended=film.onseeked=draw
+play.onclick=()=>film.paused?film.play():film.pause()
+speed.onchange=()=>{film.playbackRate=Number(speed.value)/90}
+repeat.onclick=()=>{looping=!looping;if(looping){group=barAt(film.currentTime+.04);group-=group%4;film.currentTime=start(group)-.035;film.play()}draw()}
+draw()
+</script></html>
