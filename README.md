@@ -1,19 +1,19 @@
 # Tiento · Alpha
 
-Can you hear where a phrase turns the corner? Take the first four bars of *Lantern Steps*, slow them down and follow the melody from the staff to the guitar neck.
+Listen for the high E in bar five of *Spanish Romance*. It’s all the way up at the twelfth fret. Jump back a bar and watch how the melody gets there.
 
-**[Try the practice preview](https://arccipher0.github.io/tiento/)** · [Download the score](Lantern-Steps.musicxml) · [Watch the film](Lantern-Steps.mp4)
+**[Try the practice preview](https://arccipher0.github.io/tiento/)** · [Download the score](Tiento-Spanish-Romance.musicxml) · [Watch the film](Tiento-Spanish-Romance.mp4)
 
 Tiento is a classical guitar practice studio for the browser. I wanted to see the next note without losing my place in the music. In the studio, the score, fretboard and nylon-string playback follow the same clock.
 
 ## Play along
 
-I wrote *Lantern Steps* in D major for this preview. It has twelve bars in 3/4. Tap a bar to start there. Turn on the four-bar loop and drop the tempo from 90 to 60 BPM. When the phrase feels comfortable, turn the loop off and play through.
+Tap any of the 16 bars to start there. Use the arrow keys to move one beat at a time. Hold Shift to move a whole bar. Space plays or pauses.
 
-This page pairs a recording of the alpha with live playback controls and a moving bar guide. The studio’s practice journal and full library stay local.
+This preview follows a recording of the December 30 alpha. To use it offline, download the repository and open index.html beside the film.
 
 ## Inside the study
 
-[miniature.py](miniature.py) writes the melody and bass as separate voices, with a string and fret for each note. It checks that each voice fills the bar. Run it with Python 3.10 or later to regenerate the MusicXML file. It uses only the standard library.
+At 75 BPM, each beat lasts 0.8 seconds. The [beat sheet](Tiento-Spanish-Romance-beats.csv) maps all 48 beats to the film. The [timing file](Tiento-Spanish-Romance-timing.json) follows each of the 156 plucks. You can also [listen to the guitar on its own](Tiento-Spanish-Romance.m4a).
 
-Open index.html beside the film and poster to run the preview offline. The first note lands 75 milliseconds into the film. At 90 BPM, each bar lasts two seconds. The guide follows media time, so it stays in step when you change speed.
+I arranged the opening in E minor from [the manuscript attributed to Antonio Rubira](https://pasionporlaguitarra.es/wp-content/uploads/2024/01/Dos-Estudios-para-Guitarra-Romance-Anonimo-Siglo-XIX-Antonio-Rubira.pdf#page=2). The film uses [Bravura](https://github.com/steinbergmedia/bravura) for the notation and [Meta Nylon Guitar](https://github.com/facebookincubator/Meta-open-sound/releases/tag/meta-nylon-guitar-v1.0.1) for playback.
